@@ -593,8 +593,16 @@
   });
   $('clearBtn').addEventListener('click', () => {
     if (busy || !items.length) return;
-    if (!confirm('목록을 전부 지울까요?')) return;
+    const btn = $('clearBtn');
+    if (!btn.dataset.armed) {
+      btn.dataset.armed = '1'; btn.textContent = '⚠️ 한 번 더 누르면 삭제';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { delete btn.dataset.armed; btn.textContent = '🗑️ 전체 지우기'; }, 2500);
+      return;
+    }
+    clearTimeout(btn._t); delete btn.dataset.armed; btn.textContent = '🗑️ 전체 지우기';
     items = []; save(LIST_KEY, items); render();
+    toast('싹 비웠어요 🧹');
   });
   function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
 
@@ -811,12 +819,14 @@
     const t = TIERS[result.tier];
     const text = `✈️ 여행지 가챠 결과!\n[${t.id} ${'★'.repeat(t.stars)}] ${result.name} ${result.art}\n🛫 출발: ${result.when}\n🎯 미션: ${result.mission}`;
     const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: '여행지 가챠', text, url }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
     try {
-      if (navigator.share) { await navigator.share({ title: '여행지 가챠', text, url }); return; }
       await navigator.clipboard.writeText(text + '\n' + url);
       toast('복사했어요! 친구한테 붙여넣기 📋');
     } catch (e) {
-      if (e && e.name === 'AbortError') return;
       toast('공유를 못 했어요 😢');
     }
   });
