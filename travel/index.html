@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3b2a8f">
-<title>어디로 떠나지? ✈️ 랜덤 여행지 뽑기</title>
+<title>여행지 가챠 ✈️ 랜덤 여행지 뽑기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -12,43 +12,41 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100vh; min-height: 100dvh;
     font-family: 'Jua', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     color: #1d1640;
     background: linear-gradient(180deg, #4b3bc4 0%, #8a63f0 38%, #ff9ec7 78%, #ffd59a 100%);
     background-attachment: fixed;
     overflow-x: hidden;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    -webkit-user-select: none; user-select: none;
   }
+  input { -webkit-user-select: text; user-select: text; }
+  button { font-family: inherit; }
 
   /* 떠다니는 구름 */
   .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .cloud { position: absolute; font-size: 54px; opacity: .55; animation: drift linear infinite; }
+  .cloud { position: absolute; font-size: 54px; opacity: .5; animation: drift linear infinite; }
   .cloud:nth-child(1) { top: 8%;  animation-duration: 38s; animation-delay: -5s; }
-  .cloud:nth-child(2) { top: 30%; animation-duration: 52s; animation-delay: -30s; font-size: 40px; }
-  .cloud:nth-child(3) { top: 58%; animation-duration: 45s; animation-delay: -12s; font-size: 70px; opacity: .35; }
-  .cloud:nth-child(4) { top: 82%; animation-duration: 60s; animation-delay: -44s; }
+  .cloud:nth-child(2) { top: 34%; animation-duration: 52s; animation-delay: -30s; font-size: 40px; }
+  .cloud:nth-child(3) { top: 60%; animation-duration: 45s; animation-delay: -12s; font-size: 70px; opacity: .3; }
+  .cloud:nth-child(4) { top: 84%; animation-duration: 60s; animation-delay: -44s; }
   @keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 120px)); } }
 
-  .wrap { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 18px 16px 40px; }
+  .wrap { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 14px 16px 40px; }
 
   header { text-align: center; color: #fff; position: relative; }
-  header h1 { margin: 8px 0 2px; font-size: 32px; font-weight: normal; text-shadow: 0 3px 0 rgba(0,0,0,.18); letter-spacing: -0.5px; }
-  header h1 .plane-emoji { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+  header h1 { margin: 6px 0 2px; font-size: 30px; font-weight: normal; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
   header p { margin: 0; opacity: .9; font-size: 15px; }
-  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
-
   .sound-btn {
-    position: absolute; right: 0; top: 4px; width: 40px; height: 40px; border-radius: 50%;
+    position: absolute; right: 0; top: 2px; width: 40px; height: 40px; border-radius: 50%;
     border: none; background: rgba(255,255,255,.22); font-size: 20px; cursor: pointer;
   }
 
   .card {
     background: rgba(255,255,255,.92); border-radius: 22px; padding: 14px;
-    box-shadow: 0 10px 30px rgba(40, 20, 110, .25); margin-top: 16px;
+    box-shadow: 0 10px 30px rgba(40, 20, 110, .25); margin-top: 14px;
   }
-
   .input-row { display: flex; gap: 8px; }
   .input-row input {
     flex: 1; min-width: 0; font-family: inherit; font-size: 17px; padding: 12px 14px;
@@ -56,20 +54,17 @@
   }
   .input-row input:focus { border-color: #8a63f0; }
   .input-row button {
-    font-family: inherit; font-size: 17px; border: none; border-radius: 14px; padding: 0 18px;
+    font-size: 17px; border: none; border-radius: 14px; padding: 0 18px;
     background: #5b44d6; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #3a28a0;
   }
   .input-row button:active { transform: translateY(3px); box-shadow: 0 1px 0 #3a28a0; }
   .shake { animation: shake .4s; }
   @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
-
   .hint { font-size: 13px; color: #8b84a8; margin: 8px 2px 0; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 8px; max-height: 150px; overflow-y: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 118px; overflow-y: auto; }
   .chip {
     display: inline-flex; align-items: center; gap: 6px; background: #f3f0ff; border-radius: 999px;
-    padding: 6px 6px 6px 10px; font-size: 15px; animation: pop .25s ease-out;
-    max-width: 100%;
+    padding: 6px 6px 6px 10px; font-size: 15px; animation: pop .25s ease-out; max-width: 100%;
   }
   .chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
   .chip .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -78,131 +73,260 @@
     font-size: 14px; line-height: 22px; padding: 0; cursor: pointer; flex: none;
   }
   @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .tools { display: flex; justify-content: space-between; margin-top: 8px; }
+  .link-btn { border: none; background: none; color: #7d6fc0; font-size: 14px; cursor: pointer; padding: 4px; }
 
-  .tools { display: flex; justify-content: space-between; margin-top: 10px; }
-  .link-btn { border: none; background: none; font-family: inherit; color: #7d6fc0; font-size: 14px; cursor: pointer; padding: 4px; }
-
-  /* 룰렛 */
-  .wheel-zone { position: relative; width: min(88vw, 380px); margin: 22px auto 0; aspect-ratio: 1 / 1; }
-  #wheel { width: 100%; height: 100%; display: block; cursor: pointer; filter: drop-shadow(0 12px 18px rgba(40,20,110,.35)); }
-  .pointer {
-    position: absolute; left: 50%; top: -14px; width: 44px; height: 54px; margin-left: -22px; z-index: 2;
-    transform-origin: 50% 10px; transition: transform .08s;
+  /* ===== 가챠 머신 ===== */
+  .banner {
+    margin: 18px auto 0; width: fit-content; padding: 6px 18px; border-radius: 999px; color: #fff; font-size: 16px;
+    background: linear-gradient(90deg, #ff5f8f, #ffb443, #ff5f8f); background-size: 200% 100%;
+    animation: bannerFlow 3s linear infinite; box-shadow: 0 4px 12px rgba(255, 95, 143, .45);
+    text-shadow: 0 1px 0 rgba(0,0,0,.2);
   }
-  .pointer svg { width: 100%; height: 100%; filter: drop-shadow(0 3px 2px rgba(0,0,0,.3)); }
-  .pointer.flick { transform: rotate(-22deg); }
+  @keyframes bannerFlow { to { background-position: -200% 0; } }
 
-  .status {
-    text-align: center; color: #fff; font-size: 19px; min-height: 28px; margin-top: 14px;
-    text-shadow: 0 2px 0 rgba(0,0,0,.15);
+  .machine { width: min(52vw, 210px); margin: 12px auto 0; position: relative; cursor: pointer; }
+  .dome {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; z-index: 2;
+    background: radial-gradient(circle at 50% 110%, rgba(255,255,255,.35), rgba(200,220,255,.18) 60%);
+    border: 7px solid #fff; box-shadow: 0 10px 24px rgba(40,20,110,.35), inset 0 0 22px rgba(255,255,255,.5);
   }
-  .status.bounce { animation: bounceIn .4s; }
-  @keyframes bounceIn { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+  .dome::after {
+    content: ''; position: absolute; left: 14%; top: 9%; width: 30%; height: 18%; border-radius: 50%;
+    background: rgba(255,255,255,.75); transform: rotate(-30deg); filter: blur(1px); z-index: 5;
+  }
+  .dome .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; text-align: center; opacity: .9; }
+  .cap {
+    position: absolute; width: 22%; aspect-ratio: 1 / 1; border-radius: 50%;
+    background: linear-gradient(180deg, var(--c) 0 50%, #fff 50%);
+    border: 2px solid rgba(0,0,0,.12); box-shadow: inset -3px -4px 0 rgba(0,0,0,.08);
+    transform: rotate(var(--r)); animation: capIn .35s ease-out both;
+  }
+  .cap::after { content: ''; position: absolute; left: 18%; top: 12%; width: 26%; height: 18%; border-radius: 50%; background: rgba(255,255,255,.7); }
+  @keyframes capIn { from { transform: translateY(-120px) rotate(var(--r)); } to { transform: translateY(0) rotate(var(--r)); } }
+  .machine.pulling .cap { animation: jig .3s ease-in-out 3 both; animation-delay: var(--d); }
+  @keyframes jig {
+    0%,100% { transform: translate(0, 0) rotate(var(--r)); }
+    30% { transform: translate(var(--jx), -22px) rotate(calc(var(--r) + 50deg)); }
+    65% { transform: translate(calc(var(--jx) * -1), -10px) rotate(calc(var(--r) - 30deg)); }
+  }
+  .mbody {
+    position: relative; z-index: 1; width: 84%; height: 92px; margin: -20px auto 0; padding-top: 22px;
+    background: linear-gradient(180deg, #ff6b9a, #e23d6f); border-radius: 14px 14px 24px 24px;
+    box-shadow: 0 6px 0 #b02a55, 0 14px 24px rgba(40,20,110,.3);
+    display: flex; align-items: center; justify-content: space-around;
+  }
+  .mbody .tag { position: absolute; top: 24px; left: 0; right: 0; text-align: center; color: #fff; font-size: 11px; letter-spacing: 2px; opacity: .85; display: none; }
+  .knob {
+    width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 4px solid #ffd2e0; position: relative;
+    box-shadow: 0 3px 0 #c93a65;
+  }
+  .knob::after { content: ''; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 12px; margin-left: -6px; border-radius: 6px; background: #ffb443; }
+  .machine.pulling .knob { animation: turn .9s cubic-bezier(.5,0,.3,1); }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .slot { width: 64px; height: 42px; border-radius: 10px 10px 16px 16px; background: #5a1530; box-shadow: inset 0 6px 8px rgba(0,0,0,.5); position: relative; overflow: hidden; }
+  .slot .drop { position: absolute; left: 50%; top: -40px; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; background: linear-gradient(180deg, #ffe066 0 50%, #fff 50%); }
+  .machine.pulling .slot .drop { animation: slotDrop .5s ease-in .8s both; }
+  @keyframes slotDrop { to { top: 6px; } }
 
   .go-btn {
-    display: block; width: 100%; margin-top: 14px; font-family: inherit; font-size: 24px; color: #fff;
-    border: none; border-radius: 20px; padding: 16px; cursor: pointer;
+    display: block; width: 100%; margin-top: 18px; font-size: 23px; color: #fff;
+    border: none; border-radius: 20px; padding: 15px; cursor: pointer;
     background: linear-gradient(135deg, #ff5f8f, #ff9a3c);
     box-shadow: 0 6px 0 #c8406a, 0 12px 24px rgba(200, 64, 106, .4);
-    transition: transform .05s;
+    position: relative; overflow: hidden;
   }
+  .go-btn::after {
+    content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg);
+    animation: btnShine 2.6s ease-in-out infinite;
+  }
+  @keyframes btnShine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .go-btn small { font-size: 14px; opacity: .9; }
   .go-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c8406a; }
-  .go-btn:disabled { filter: grayscale(.4) brightness(.95); cursor: default; }
-  .go-btn .wiggle { display: inline-block; animation: wiggle 1.2s ease-in-out infinite; }
-  @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
+  .go-btn:disabled { filter: grayscale(.4) brightness(.95); }
+  .meta { display: flex; justify-content: center; gap: 10px; align-items: center; margin-top: 10px; color: #fff; font-size: 14px; }
+  .meta button { border: none; background: rgba(255,255,255,.25); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
 
-  .history { margin-top: 14px; text-align: center; color: rgba(255,255,255,.95); font-size: 14px; }
+  .history { margin-top: 12px; text-align: center; color: rgba(255,255,255,.95); font-size: 14px; }
   .history span { display: inline-block; background: rgba(255,255,255,.22); border-radius: 999px; padding: 3px 10px; margin: 3px 2px; }
+  .history b { font-weight: normal; margin-right: 4px; }
+  .back { display: block; text-align: center; margin-top: 16px; color: rgba(255,255,255,.85); font-size: 14px; text-decoration: none; }
 
-  .back { display: block; text-align: center; margin-top: 18px; color: rgba(255,255,255,.85); font-size: 14px; text-decoration: none; }
+  /* ===== 소환 화면 ===== */
+  .summon {
+    --tc: #4D96FF;
+    position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #2c1b74 0%, #0b0620 72%);
+  }
+  .summon.show { display: block; }
+  .summon .glow {
+    position: absolute; left: 50%; top: 42%; width: 120vmin; height: 120vmin; margin: -60vmin 0 0 -60vmin; border-radius: 50%;
+    background: radial-gradient(circle, var(--tc) 0%, transparent 62%); opacity: .35; transition: background .3s, opacity .4s;
+  }
+  .summon.opened .glow { opacity: .6; }
+  .rays {
+    position: absolute; left: 50%; top: 42%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+    background: repeating-conic-gradient(var(--tc) 0deg 5deg, transparent 5deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 32%); mask-image: radial-gradient(circle, #000 0%, transparent 32%);
+    opacity: 0; transition: opacity .5s; animation: spin 24s linear infinite;
+  }
+  .summon.opened .rays { opacity: .55; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sparkles { position: absolute; inset: 0; pointer-events: none; }
+  .sparkles i {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0;
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle { 50% { opacity: .9; transform: scale(1.6); } }
 
-  /* 결과 오버레이 */
-  .overlay {
-    position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
-    background: rgba(20, 10, 60, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-    padding: 16px; overflow-y: auto;
+  .summon.ur .glow, .summon.ur .rays { animation: spin 24s linear infinite, hue 2s linear infinite; }
+  .summon.ur .glow { animation: hue 2s linear infinite; }
+  @keyframes hue { to { filter: hue-rotate(360deg); } }
+
+  .skip {
+    position: absolute; right: 14px; top: calc(14px + env(safe-area-inset-top)); z-index: 5;
+    border: 2px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); color: #fff;
+    border-radius: 999px; padding: 7px 14px; font-size: 15px; cursor: pointer;
   }
-  .overlay.show { display: flex; }
-  .fly-plane { position: fixed; top: 38%; left: -80px; font-size: 64px; z-index: 11; pointer-events: none; }
-  .fly-plane.go { animation: fly 1.1s cubic-bezier(.5,0,.6,1) forwards; }
-  @keyframes fly {
-    0%   { transform: translate(0, 40px) rotate(10deg); }
-    50%  { transform: translate(55vw, -30px) rotate(-6deg) scale(1.3); }
-    100% { transform: translate(calc(100vw + 160px), -120px) rotate(-14deg); }
+  .counter-pill {
+    position: absolute; left: 14px; top: calc(14px + env(safe-area-inset-top)); z-index: 5; color: rgba(255,255,255,.75); font-size: 14px; padding: 8px 4px;
   }
 
-  .result { width: 100%; max-width: 380px; opacity: 0; transform: translateY(60px) scale(.9); }
-  .result.in { animation: ticketIn .6s cubic-bezier(.2,1.4,.4,1) forwards; }
-  @keyframes ticketIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+  .stage {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 56px 16px calc(16px + env(safe-area-inset-bottom));
+  }
 
-  .ticket { position: relative; background: #fffdf6; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-  .t-head {
-    background: linear-gradient(135deg, #5b44d6, #8a63f0); color: #fff; padding: 12px 16px;
-    display: flex; justify-content: space-between; align-items: center; font-size: 15px; letter-spacing: 1px;
+  /* 큰 캡슐 */
+  .bigcap { position: relative; width: 150px; height: 150px; filter: drop-shadow(0 0 26px var(--tc)); cursor: pointer; }
+  .bigcap.dropin { animation: dropIn .9s cubic-bezier(.3,0,.4,1) both; }
+  @keyframes dropIn {
+    0% { transform: translateY(-80vh) rotate(-120deg); }
+    55% { transform: translateY(0) rotate(0); }
+    70% { transform: translateY(-36px) rotate(10deg); }
+    85% { transform: translateY(0) rotate(-4deg); }
+    93% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
   }
-  .t-body { padding: 16px 18px 10px; }
-  .route { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .route small { display: block; color: #9a93b8; font-size: 12px; letter-spacing: 1px; }
-  .route .from b { font-size: 18px; font-weight: normal; }
-  .route .mid { font-size: 22px; color: #8a63f0; flex: none; }
-  .route .to { text-align: right; flex: 1; min-width: 0; }
-  .dest { font-size: 34px; color: #ff4f7e; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.15; display: block; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
-  .grid div { background: #f3f0ff; border-radius: 10px; padding: 6px 4px; text-align: center; }
-  .grid small { display: block; color: #9a93b8; font-size: 11px; }
-  .grid b { font-weight: normal; font-size: 15px; }
-  .mission { margin-top: 12px; background: #fff1d6; border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.4; }
-  .mission small { color: #c47a00; display: block; font-size: 12px; }
-  .tear { position: relative; border-top: 3px dashed #e3dcf7; margin: 14px 0 0; }
-  .tear::before, .tear::after {
-    content: ''; position: absolute; top: -14px; width: 26px; height: 26px; border-radius: 50%; background: rgba(20, 10, 60, .9);
+  .bigcap.idle { animation: wobble 1.3s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.03); } }
+  .bigcap.rattle { animation: rattle .09s linear infinite; }
+  @keyframes rattle {
+    0% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-6px,3px) rotate(-7deg); }
+    50% { transform: translate(5px,-3px) rotate(6deg); } 75% { transform: translate(-3px,-4px) rotate(-3deg); } 100% { transform: translate(0,0) rotate(0); }
   }
-  .tear::before { left: -13px; } .tear::after { right: -13px; }
-  .barcode {
-    height: 46px; margin: 14px 18px 16px;
-    background: repeating-linear-gradient(90deg, #1d1640 0 2px, transparent 2px 4px, #1d1640 4px 7px, transparent 7px 9px, #1d1640 9px 10px, transparent 10px 13px);
-    border-radius: 2px; opacity: .85;
+  .bigcap .half { position: absolute; left: 0; width: 100%; height: 50%; transition: transform .55s cubic-bezier(.3,1.4,.5,1), opacity .55s; }
+  .bigcap .top {
+    top: 0; border-radius: 75px 75px 0 0;
+    background: radial-gradient(circle at 30% 35%, rgba(255,255,255,.75) 0 12%, transparent 30%), var(--tc);
+    transition: transform .55s cubic-bezier(.3,1.4,.5,1), opacity .55s, background .25s;
   }
-  .stamp {
-    position: absolute; right: 22px; bottom: 26px; border: 4px solid #ff4f7e; color: #ff4f7e; border-radius: 10px;
-    padding: 2px 10px; font-size: 26px; transform: rotate(-14deg) scale(3); opacity: 0; pointer-events: none;
-    background: rgba(255,255,255,.6);
-  }
-  .stamp.hit { animation: stamp .35s ease-in forwards; }
-  @keyframes stamp { to { transform: rotate(-14deg) scale(1); opacity: .9; } }
+  .summon.ur .bigcap .top { background: radial-gradient(circle at 30% 35%, rgba(255,255,255,.75) 0 12%, transparent 30%), linear-gradient(90deg, #ff5f6d, #ffc371, #6bcb77, #4d96ff, #9b5de5, #ff5f6d); background-size: 100% 100%, 200% 100%; animation: rainbowSlide 1.2s linear infinite; }
+  @keyframes rainbowSlide { to { background-position: 0 0, -200% 0; } }
+  .bigcap .bottom { top: 50%; border-radius: 0 0 75px 75px; background: linear-gradient(180deg, #fff, #d9d3f0); border-top: 5px solid rgba(0,0,0,.18); }
+  .bigcap.open .top { transform: translate(-60px, -160px) rotate(-50deg); opacity: 0; }
+  .bigcap.open .bottom { transform: translate(60px, 160px) rotate(40deg); opacity: 0; }
 
-  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .tap-hint { margin-top: 28px; color: #fff; font-size: 20px; opacity: 0; transition: opacity .3s; text-shadow: 0 0 10px var(--tc); }
+  .tap-hint.show { opacity: 1; animation: blink 1s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  .rankup {
+    position: absolute; top: 20%; left: 0; right: 0; text-align: center; font-size: 46px; color: #fff; pointer-events: none;
+    text-shadow: 0 0 12px var(--tc), 0 0 30px var(--tc), 0 4px 0 rgba(0,0,0,.3); opacity: 0;
+  }
+  .rankup.pop { animation: rankPop .9s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes rankPop { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; transform: scale(1.15); } 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.05) translateY(-20px); } }
+
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 4; }
+  .flash.go { animation: flash .7s ease-out; }
+  .flash.small { animation: flash .35s ease-out; }
+  @keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+
+  /* 카드 */
+  .cardwrap { display: none; perspective: 1200px; width: min(72vw, 280px); aspect-ratio: 5 / 7.3; }
+  .cardwrap.show { display: block; animation: cardIn .55s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes cardIn { from { transform: scale(0) rotate(-20deg); } to { transform: scale(1) rotate(0); } }
+  .card3d { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.4,.2,.2,1); }
+  .card3d.flip { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; border-radius: 18px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .face.back {
+    border: 6px solid var(--tc); box-shadow: 0 0 40px var(--tc);
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.25), transparent 55%), repeating-linear-gradient(45deg, #3b2a8f 0 14px, #4b3bc4 14px 28px);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; color: #fff; font-size: 64px;
+  }
+  .face.back small { font-size: 16px; letter-spacing: 3px; opacity: .8; margin-top: 6px; }
+  .face.front { transform: rotateY(180deg); padding: 6px; background: var(--tc); box-shadow: 0 0 50px var(--tc); }
+  .summon.ur .face.front, .summon.ur .face.back { background-image: linear-gradient(135deg, #ff5f6d, #ffc371, #6bcb77, #4d96ff, #9b5de5); }
+  .summon.ur .face.back { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.25), transparent 55%), repeating-linear-gradient(45deg, #3b2a8f 0 14px, #4b3bc4 14px 28px); border-color: #ffc371; }
+  .front .in {
+    position: relative; height: 100%; border-radius: 13px; overflow: hidden; text-align: center;
+    background: linear-gradient(180deg, #fffdf6 0%, #f3efff 100%);
+    display: flex; flex-direction: column; align-items: center; padding: 12px 12px 14px;
+  }
+  .front .in::after {
+    content: ''; position: absolute; top: -20%; left: -80%; width: 50%; height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); transform: rotate(20deg);
+  }
+  .card3d.flip .front .in::after { animation: sweep 1.1s ease-in-out .7s both; }
+  @keyframes sweep { to { left: 140%; } }
+  .front .top-row { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .tier { font-size: 34px; font-style: italic; color: var(--tc); text-shadow: 2px 2px 0 rgba(0,0,0,.12); line-height: 1; }
+  .summon.ur .tier { background: linear-gradient(90deg, #ff5f6d, #ffc371, #6bcb77, #4d96ff, #9b5de5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .newb { font-size: 13px; color: #fff; background: #ff4f7e; border-radius: 6px; padding: 3px 7px; transform: rotate(6deg); }
+  .newb.dup { background: #8b84a8; }
+  .stars { margin-top: 4px; font-size: 20px; letter-spacing: 1px; min-height: 26px; color: #ffb800; text-shadow: 0 1px 0 #c98a00; }
+  .stars span { display: inline-block; opacity: 0; transform: scale(3); }
+  .stars span.on { animation: starIn .3s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes starIn { to { opacity: 1; transform: scale(1); } }
+  .art {
+    width: 92px; height: 92px; border-radius: 50%; margin-top: 6px; display: flex; align-items: center; justify-content: center; font-size: 54px;
+    background: radial-gradient(circle, #fff 0%, #ede7ff 70%); box-shadow: 0 0 0 4px var(--tc), 0 6px 14px rgba(0,0,0,.15);
+  }
+  .dname { margin-top: 10px; font-size: 32px; color: #1d1640; line-height: 1.1; word-break: keep-all; overflow-wrap: anywhere; }
+  .flavor { margin-top: 4px; font-size: 14px; color: #8b84a8; }
+  .info { margin-top: auto; width: 100%; border-top: 2px dashed #ddd5f7; padding-top: 8px; font-size: 13.5px; text-align: left; line-height: 1.5; }
+  .info b { font-weight: normal; color: #ff4f7e; }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(88vw, 340px); margin-top: 18px; opacity: 0; transform: translateY(20px); transition: all .35s; pointer-events: none; }
+  .actions.show { opacity: 1; transform: none; pointer-events: auto; }
   .actions button {
-    font-family: inherit; font-size: 16px; border: none; border-radius: 14px; padding: 13px 8px; cursor: pointer;
+    font-size: 16px; border: none; border-radius: 14px; padding: 12px 8px; cursor: pointer;
     background: #fff; color: #5b44d6; box-shadow: 0 4px 0 #c9bff5;
   }
   .actions button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9bff5; }
   .actions .primary { grid-column: 1 / -1; background: linear-gradient(135deg, #ff5f8f, #ff9a3c); color: #fff; box-shadow: 0 4px 0 #c8406a; font-size: 19px; }
 
-  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 12; width: 100%; height: 100%; }
+  /* 확률 공개 */
+  .sheet-bg { position: fixed; inset: 0; z-index: 30; background: rgba(20,10,60,.55); display: none; align-items: flex-end; justify-content: center; }
+  .sheet-bg.show { display: flex; }
+  .sheet { width: 100%; max-width: 460px; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); animation: up .3s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  .sheet h3 { margin: 0 0 10px; font-weight: normal; font-size: 20px; }
+  .sheet table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sheet td { padding: 6px 4px; border-bottom: 1px solid #eee; }
+  .sheet td:last-child { text-align: right; }
+  .sheet p { color: #8b84a8; font-size: 13px; line-height: 1.5; margin: 10px 0 12px; }
+  .sheet button { width: 100%; border: none; border-radius: 14px; padding: 12px; font-size: 17px; background: #5b44d6; color: #fff; }
 
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 20; width: 100%; height: 100%; }
   .toast {
     position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
     background: #1d1640; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 15px; opacity: 0;
-    transition: all .25s; z-index: 20; pointer-events: none;
+    transition: all .25s; z-index: 40; pointer-events: none; white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cloud, header h1 .plane-emoji, .go-btn .wiggle { animation: none; }
-  }
 </style>
 </head>
 <body>
-  <div class="sky">
-    <div class="cloud">☁️</div><div class="cloud">☁️</div><div class="cloud">☁️</div><div class="cloud">☁️</div>
-  </div>
+  <div class="sky"><div class="cloud">☁️</div><div class="cloud">☁️</div><div class="cloud">☁️</div><div class="cloud">☁️</div></div>
 
   <div class="wrap">
     <header>
       <button class="sound-btn" id="soundBtn" aria-label="소리 켜기/끄기">🔊</button>
-      <h1>어디로 떠나지? <span class="plane-emoji">✈️</span></h1>
-      <p>고민은 룰렛이 대신 해줄게요</p>
+      <h1>여행지 가챠 ✈️</h1>
+      <p>오늘의 운명의 여행지를 소환하세요!</p>
     </header>
 
     <div class="card">
@@ -218,75 +342,98 @@
       </div>
     </div>
 
-    <div class="wheel-zone">
-      <div class="pointer" id="pointer">
-        <svg viewBox="0 0 44 54"><path d="M22 52 L4 14 A20 20 0 1 1 40 14 Z" fill="#ff4f7e" stroke="#fff" stroke-width="3"/><circle cx="22" cy="16" r="6" fill="#fff"/></svg>
+    <div class="banner">✨ 여행지 픽업 이벤트 진행 중 ✨</div>
+    <div class="machine" id="machine" aria-label="가챠 머신">
+      <div class="dome" id="dome"></div>
+      <div class="mbody">
+        <div class="knob"></div>
+        <div class="slot"><div class="drop"></div></div>
       </div>
-      <canvas id="wheel"></canvas>
     </div>
 
-    <div class="status" id="status">여행지를 넣고 버튼을 눌러보세요!</div>
-
-    <button class="go-btn" id="goBtn"><span class="wiggle">🎲</span> 여행지 뽑기!</button>
+    <button class="go-btn" id="goBtn">💎 1회 뽑기 <small>(무료!)</small></button>
+    <div class="meta">
+      <span id="pullCount">누적 0회 뽑음</span>
+      <button id="oddsBtn">확률 공개 ⓘ</button>
+    </div>
 
     <div class="history" id="history"></div>
-
     <a class="back" href="../">← 게임모음으로</a>
   </div>
 
-  <!-- 결과 -->
-  <div class="overlay" id="overlay">
-    <div class="result" id="result">
-      <div class="ticket">
-        <div class="t-head"><span>BOARDING PASS</span><span>탑승권 🎫</span></div>
-        <div class="t-body">
-          <div class="route">
-            <div class="from"><small>FROM</small><b>우리집</b></div>
-            <div class="mid">✈</div>
-            <div class="to"><small>TO</small><span class="dest" id="dest">???</span></div>
+  <!-- 소환 연출 -->
+  <div class="summon" id="summon">
+    <div class="glow"></div>
+    <div class="rays"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="counter-pill" id="summonCount"></div>
+    <button class="skip" id="skipBtn">SKIP ▸▸</button>
+    <div class="rankup" id="rankup">승급!!</div>
+    <div class="stage" id="stage">
+      <div class="bigcap" id="bigcap"><div class="half top"></div><div class="half bottom"></div></div>
+      <div class="tap-hint" id="tapHint">터치해서 열기 👆</div>
+      <div class="cardwrap" id="cardwrap">
+        <div class="card3d" id="card3d">
+          <div class="face back">✈️<small>TRAVEL</small></div>
+          <div class="face front">
+            <div class="in">
+              <div class="top-row"><span class="tier" id="cTier">SSR</span><span class="newb" id="cNew">NEW!</span></div>
+              <div class="stars" id="cStars"></div>
+              <div class="art" id="cArt">🏝️</div>
+              <div class="dname" id="cName">-</div>
+              <div class="flavor" id="cFlavor">-</div>
+              <div class="info">
+                🛫 출발: <b id="cWhen">-</b><br>
+                🎯 미션: <span id="cMission">-</span>
+              </div>
+            </div>
           </div>
-          <div class="grid">
-            <div><small>편명</small><b id="flight">-</b></div>
-            <div><small>게이트</small><b id="gate">-</b></div>
-            <div><small>좌석</small><b id="seat">-</b></div>
-            <div><small>출발</small><b id="when">-</b></div>
-          </div>
-          <div class="mission"><small>🎯 현지 미션</small><span id="mission">-</span></div>
         </div>
-        <div class="tear"></div>
-        <div class="barcode"></div>
-        <div class="stamp" id="stamp">확정!</div>
       </div>
-      <div class="actions">
-        <button class="primary" id="againBtn">🎲 한 번 더!</button>
+      <div class="actions" id="actions">
+        <button class="primary" id="againBtn">💎 한 번 더 뽑기!</button>
         <button id="excludeBtn">🙅 여기 빼고 다시</button>
         <button id="shareBtn">📤 자랑하기</button>
       </div>
     </div>
+    <div class="flash" id="flash"></div>
   </div>
-  <div class="fly-plane" id="flyPlane">✈️</div>
+
+  <div class="sheet-bg" id="sheetBg">
+    <div class="sheet">
+      <h3>📜 확률 공개</h3>
+      <table id="oddsTable"></table>
+      <p id="oddsNote"></p>
+      <button id="sheetClose">확인</button>
+    </div>
+  </div>
+
   <canvas id="confetti"></canvas>
   <div class="toast" id="toast"></div>
 
 <script>
 (() => {
-  const TAU = Math.PI * 2;
   const LIST_KEY = 'travelPicker.list';
-  const HIST_KEY = 'travelPicker.history';
+  const HIST_KEY = 'travelPicker.gachaHistory';
   const SOUND_KEY = 'travelPicker.sound';
+  const COUNT_KEY = 'travelPicker.pulls';
 
   const PALETTE = ['#FF6B8B', '#FFB443', '#FFE066', '#6BCB77', '#4D96FF', '#9B5DE5', '#F15BB5', '#00BBF9', '#2EE6C5', '#FF8C5A'];
   const SAMPLES = ['제주도', '부산', '강릉', '경주', '여수', '도쿄', '오사카', '방콕', '다낭', '타이베이', '파리', '뉴욕'];
-  const SPIN_LINES = [
-    '기장님이 고민 중... 🧑‍✈️', '지도에 다트 던지는 중 🎯', '운명의 바퀴가 돈다~ 🌀',
-    '캐리어 싸는 중 🧳', '여권 어디 뒀더라... 🛂', '두근두근 💓', '비행기 표 검색 중 🔍'
+  // 등급은 연출용! 어떤 여행지가 나올지는 모두 같은 확률이에요.
+  const TIERS = [
+    { id: 'R',   stars: 3, color: '#4D96FF', p: 45, msg: '무난하게 좋은 선택! 😊', label: '레어' },
+    { id: 'SR',  stars: 4, color: '#A35CFF', p: 35, msg: '오~ 이거 괜찮은데? 😎', label: '슈퍼 레어' },
+    { id: 'SSR', stars: 5, color: '#FFB800', p: 17, msg: '대박!! 당장 짐 싸자 🧳', label: '스페셜 슈퍼 레어' },
+    { id: 'UR',  stars: 6, color: '#FF5FD2', p: 3,  msg: '전설 등급!!! 이건 운명이다 🌈', label: '울트라 레어' }
   ];
+  const ARTS = ['🏝️', '🗼', '🏯', '🗽', '🌋', '🏔️', '🎡', '🏖️', '🌉', '⛩️', '🕌', '🏰', '🌅', '🚞', '🛳️', '🎢', '🌸', '🍜', '🦩', '🐬'];
   const MISSIONS = [
     '현지 음식 3가지 이상 먹어보기 🍜', '현지인에게 맛집 추천 받기 🗣️', '일출 또는 일몰 보기 🌅',
-    '엽서 한 장 써서 나에게 보내기 💌', '처음 보는 간식 사 먹기 🍡', '하루 2만 보 걷기 👟',
-    '여행 메이트 몰래카메라 사진 10장 📸', '기념품은 딱 1개만 사기 🧲', '계획 없이 버스 아무거나 타보기 🚌',
-    '그 동네 시장 구경하기 🏮', '숙소 근처 산책 코스 찾기 🌿', '현지 편의점 털기 🏪',
-    '가장 높은 곳에 올라가 보기 🗼', '인생샷 1장 무조건 건지기 🤳', '로컬 카페에서 1시간 멍때리기 ☕'
+    '엽서 써서 나에게 보내기 💌', '처음 보는 간식 사 먹기 🍡', '하루 2만 보 걷기 👟',
+    '동행 몰래 사진 10장 찍기 📸', '기념품은 딱 1개만 사기 🧲', '아무 버스나 타보기 🚌',
+    '그 동네 시장 구경하기 🏮', '현지 편의점 털기 🏪', '가장 높은 곳 올라가 보기 🗼',
+    '인생샷 1장 무조건 건지기 🤳', '로컬 카페에서 멍때리기 ☕'
   ];
   const WHENS = ['지금 당장', '내일 아침', '이번 주말', '다음 주', '다음 달', '월급날', '휴가 때', '연휴에'];
 
@@ -294,14 +441,11 @@
   let items = load(LIST_KEY, []);
   let history = load(HIST_KEY, []);
   let soundOn = load(SOUND_KEY, true);
-  let rotation = 0;
-  let spinning = false;
-  let lastIdx = -1;
-  let winner = null;
+  let pulls = load(COUNT_KEY, 0);
+  let busy = false;
+  let result = null;
 
-  // ---------- 요소 ----------
   const $ = id => document.getElementById(id);
-  const canvas = $('wheel'), ctx = canvas.getContext('2d');
   const input = $('placeInput');
 
   function load(key, fallback) {
@@ -309,58 +453,64 @@
     catch (e) { return fallback; }
   }
   function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-
-  function colorFor(i, n) {
-    const L = PALETTE.length;
-    if (n > 1 && i === n - 1 && (n - 1) % L === 0) return PALETTE[2]; // 첫 칸과 같은 색 방지
-    return PALETTE[i % L];
-  }
-  function isLight(hex) {
-    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
-    return (r * 299 + g * 587 + b * 114) / 1000 > 170;
-  }
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const colorFor = i => PALETTE[i % PALETTE.length];
 
   // ---------- 사운드 ----------
   let audio = null;
   function ensureAudio() {
-    if (!audio) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audio = new AC();
-    }
+    if (!audio) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); }
     if (audio && audio.state === 'suspended') audio.resume();
   }
-  function beep(freq, dur, type = 'square', vol = 0.06, delay = 0) {
+  function tone(freq, dur, type = 'triangle', vol = 0.08, delay = 0, slideTo) {
     if (!soundOn || !audio) return;
     const t = audio.currentTime + delay;
     const o = audio.createOscillator(), g = audio.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(audio.destination);
     o.start(t); o.stop(t + dur + 0.02);
   }
-  function tick() {
-    beep(rand(1300, 1600), 0.035, 'square', 0.04);
-    if (navigator.vibrate) navigator.vibrate(6);
-    const p = $('pointer');
-    p.classList.add('flick');
-    clearTimeout(tick._t);
-    tick._t = setTimeout(() => p.classList.remove('flick'), 70);
+  function noise(dur, vol = 0.2, delay = 0, freq = 1200) {
+    if (!soundOn || !audio) return;
+    const len = Math.floor(audio.sampleRate * dur);
+    const buf = audio.createBuffer(1, len, audio.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const src = audio.createBufferSource(); src.buffer = buf;
+    const f = audio.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq;
+    const g = audio.createGain(); g.gain.value = vol;
+    src.connect(f).connect(g).connect(audio.destination);
+    src.start(audio.currentTime + delay);
   }
-  function fanfare() {
-    [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.18, 'triangle', 0.12, i * 0.11));
-    beep(1319, 0.5, 'triangle', 0.1, 0.46);
-    if (navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 120]);
-  }
-  function hmm() { beep(330, 0.25, 'sine', 0.1); beep(262, 0.3, 'sine', 0.1, 0.22); }
+  const vib = p => { if (navigator.vibrate) navigator.vibrate(p); };
+  const SFX = {
+    add() { tone(700, .06, 'triangle', .08); tone(1050, .08, 'triangle', .08, .06); },
+    crank() { for (let i = 0; i < 6; i++) tone(300 + i * 40, .05, 'square', .04, i * .13); },
+    whoosh() { noise(.6, .25, 0, 2500); tone(900, .6, 'sine', .05, 0, 200); },
+    thud() { tone(160, .25, 'sine', .25, 0, 50); noise(.15, .2, 0, 400); },
+    rattle() { tone(rand(700, 1100), .04, 'square', .03); },
+    rankup() { [660, 880, 1100, 1320].forEach((f, i) => tone(f, .15, 'square', .06, i * .06)); noise(.4, .15, 0, 5000); },
+    boom() { tone(120, .8, 'sine', .35, 0, 40); noise(.9, .35, 0, 3000); tone(1600, .5, 'triangle', .05, .05, 2400); },
+    flip() { noise(.35, .18, 0, 4000); },
+    star(i) { tone(880 * Math.pow(1.122, i), .14, 'triangle', .09); },
+    fanfare(tierIdx) {
+      const base = [[523, 659, 784], [523, 659, 784, 1047], [523, 659, 784, 1047, 1319], [523, 659, 784, 1047, 1319, 1568]][tierIdx];
+      base.forEach((f, i) => tone(f, .2, 'triangle', .12, i * .1));
+      const end = base.length * .1;
+      tone(base[base.length - 1], .7, 'triangle', .1, end);
+      tone(base[base.length - 1] * 1.5, .7, 'sine', .05, end);
+    }
+  };
 
   $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
   $('soundBtn').addEventListener('click', () => {
     soundOn = !soundOn; save(SOUND_KEY, soundOn);
     $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-    if (soundOn) { ensureAudio(); beep(880, 0.08, 'triangle', 0.08); }
+    if (soundOn) { ensureAudio(); tone(880, .08); }
   });
 
   // ---------- 목록 ----------
@@ -382,299 +532,287 @@
     const chips = $('chips');
     chips.innerHTML = '';
     items.forEach((name, i) => {
-      const chip = document.createElement('span');
-      chip.className = 'chip';
-      const dot = document.createElement('span');
-      dot.className = 'dot'; dot.style.background = colorFor(i, items.length);
-      const label = document.createElement('span');
-      label.className = 'name'; label.textContent = name;
+      const chip = document.createElement('span'); chip.className = 'chip';
+      const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = colorFor(i);
+      const label = document.createElement('span'); label.className = 'name'; label.textContent = name;
       const del = document.createElement('button');
       del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', name + ' 삭제');
-      del.addEventListener('click', () => {
-        if (spinning) return;
-        items.splice(i, 1); save(LIST_KEY, items); render();
-      });
+      del.addEventListener('click', () => { if (busy) return; items.splice(i, 1); save(LIST_KEY, items); render(); });
       chip.append(dot, label, del);
       chips.appendChild(chip);
     });
-    drawWheel();
+    renderDome();
+  }
+
+  // 머신 안 캡슐 (최대 14개)
+  const SPOTS = [
+    [16, 70], [39, 72], [62, 70],
+    [8, 53], [30, 55], [52, 54], [72, 52],
+    [6, 36], [28, 38], [50, 36], [71, 37],
+    [17, 20], [39, 19], [61, 21]
+  ];
+  let domeCount = -1;
+  function renderDome() {
+    const dome = $('dome');
+    const n = Math.min(items.length, SPOTS.length);
+    if (n === domeCount) return;
+    domeCount = n;
+    dome.innerHTML = '';
+    if (!n) {
+      const e = document.createElement('div'); e.className = 'empty'; e.textContent = '캡슐이 비었어요\n여행지를 넣어주세요!';
+      e.style.whiteSpace = 'pre-line';
+      dome.appendChild(e);
+      return;
+    }
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'cap';
+      const [x, y] = SPOTS[i];
+      c.style.left = (x + rand(-2, 2)) + '%';
+      c.style.top = (y + rand(-2, 2)) + '%';
+      c.style.setProperty('--c', colorFor(i));
+      c.style.setProperty('--r', Math.round(rand(-60, 60)) + 'deg');
+      c.style.setProperty('--jx', Math.round(rand(-14, 14)) + 'px');
+      c.style.setProperty('--d', Math.round(rand(0, 120)) + 'ms');
+      dome.appendChild(c);
+    }
   }
 
   $('addForm').addEventListener('submit', e => {
     e.preventDefault();
-    if (spinning) return;
-    const v = input.value;
-    if (!v.trim()) { shake(input); return; }
-    if (addPlaces(v)) { input.value = ''; beepAdd(); }
+    if (busy) return;
+    if (!input.value.trim()) { shake(input); return; }
+    if (addPlaces(input.value)) { input.value = ''; ensureAudio(); SFX.add(); }
     input.focus();
   });
-  function beepAdd() { ensureAudio(); beep(700, 0.06, 'triangle', 0.08); beep(1050, 0.08, 'triangle', 0.08, 0.06); }
-
   $('sampleBtn').addEventListener('click', () => {
-    if (spinning) return;
+    if (busy) return;
     const pool = SAMPLES.filter(s => !items.includes(s)).sort(() => Math.random() - 0.5).slice(0, 6);
     if (!pool.length) { toast('예시는 이미 다 들어있어요!'); return; }
-    addPlaces(pool.join(','));
-    beepAdd();
+    addPlaces(pool.join(',')); ensureAudio(); SFX.add();
   });
   $('clearBtn').addEventListener('click', () => {
-    if (spinning || !items.length) return;
+    if (busy || !items.length) return;
     if (!confirm('목록을 전부 지울까요?')) return;
     items = []; save(LIST_KEY, items); render();
-    setStatus('텅~ 새로 넣어주세요 ✍️');
   });
-
-  // ---------- 룰렛 그리기 ----------
-  let size = 0, dpr = 1;
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 3);
-    size = canvas.clientWidth;
-    canvas.width = size * dpr; canvas.height = size * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawWheel();
-  }
-
-  function fitText(text, maxW) {
-    if (ctx.measureText(text).width <= maxW) return text;
-    let t = text;
-    while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
-    return t + '…';
-  }
-
-  function drawWheel(time = performance.now()) {
-    if (!size) return;
-    const n = items.length;
-    const c = size / 2;
-    const R = c - 18;
-    ctx.clearRect(0, 0, size, size);
-
-    // 바깥 테두리
-    ctx.beginPath(); ctx.arc(c, c, R + 14, 0, TAU);
-    ctx.fillStyle = '#3b2a8f'; ctx.fill();
-
-    // 전구
-    const bulbs = 24;
-    const phase = spinning ? Math.floor(time / 90) % 2 : Math.floor(time / 600) % 2;
-    for (let i = 0; i < bulbs; i++) {
-      const a = (i / bulbs) * TAU;
-      ctx.beginPath();
-      ctx.arc(c + Math.cos(a) * (R + 7), c + Math.sin(a) * (R + 7), 3.6, 0, TAU);
-      ctx.fillStyle = (i % 2 === phase) ? '#fff6a8' : '#8a7bd6';
-      ctx.fill();
-    }
-
-    if (n === 0) {
-      ctx.beginPath(); ctx.arc(c, c, R, 0, TAU);
-      ctx.fillStyle = '#efeaff'; ctx.fill();
-      ctx.fillStyle = '#8b84a8';
-      ctx.font = `${Math.round(size / 18)}px Jua, sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('여행지를 넣어주세요 🗺️', c, c);
-      return;
-    }
-
-    const seg = TAU / n;
-    const fontSize = n <= 4 ? size / 15 : n <= 8 ? size / 18 : n <= 14 ? size / 23 : size / 28;
-    ctx.font = `${Math.round(fontSize)}px Jua, sans-serif`;
-    ctx.textBaseline = 'middle';
-
-    for (let i = 0; i < n; i++) {
-      const start = rotation + i * seg - Math.PI / 2;
-      const color = colorFor(i, n);
-      ctx.beginPath();
-      ctx.moveTo(c, c);
-      ctx.arc(c, c, R, start, start + seg);
-      ctx.closePath();
-      ctx.fillStyle = color; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = n > 20 ? 1 : 2; ctx.stroke();
-
-      ctx.save();
-      ctx.translate(c, c);
-      ctx.rotate(start + seg / 2);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = isLight(color) ? '#2a1f5c' : '#fff';
-      const label = fitText(items[i], R * 0.66);
-      ctx.fillText(label, R - 12, 1);
-      ctx.restore();
-    }
-
-    // 가운데 허브
-    ctx.beginPath(); ctx.arc(c, c, R * 0.16, 0, TAU);
-    ctx.fillStyle = '#fff'; ctx.fill();
-    ctx.lineWidth = 5; ctx.strokeStyle = '#3b2a8f'; ctx.stroke();
-    ctx.font = `${Math.round(R * 0.15)}px sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText('✈️', c, c + 2);
-  }
-
-  function indexAtPointer(rot, n) {
-    const seg = TAU / n;
-    const local = ((-rot % TAU) + TAU) % TAU;
-    return Math.floor(local / seg) % n;
-  }
-
-  // 목표 칸 t의 frac 위치(0~1)가 포인터에 오도록 하는 회전값
-  function targetRotation(cur, t, frac, spins, n) {
-    const seg = TAU / n;
-    const want = -((t + frac) * seg);
-    const delta = (((want - cur) % TAU) + TAU) % TAU;
-    return cur + spins * TAU + delta;
-  }
-
-  function animate(from, to, duration, ease, onTick) {
-    return new Promise(resolve => {
-      const t0 = performance.now();
-      function frame(now) {
-        const p = Math.min(1, (now - t0) / duration);
-        rotation = from + (to - from) * ease(p);
-        onTick && onTick();
-        drawWheel(now);
-        if (p < 1) requestAnimationFrame(frame); else resolve();
-      }
-      requestAnimationFrame(frame);
-    });
-  }
-  const easeOut = p => 1 - Math.pow(1 - p, 4);
-  const easeInOut = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-
-  // ---------- 상태 문구 ----------
-  function setStatus(text) {
-    const s = $('status');
-    s.textContent = text;
-    s.classList.remove('bounce'); void s.offsetWidth; s.classList.add('bounce');
-  }
   function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
 
+  // ---------- 연출 타이밍 (SKIP 지원) ----------
+  let skipping = false;
+  const waiters = new Set();
+  function sleep(ms) {
+    return new Promise(resolve => {
+      if (skipping) return resolve();
+      const done = () => { clearTimeout(t); waiters.delete(done); resolve(); };
+      const t = setTimeout(done, ms);
+      waiters.add(done);
+    });
+  }
+  let tapResolve = null;
+  function waitTap(maxMs) {
+    return Promise.race([new Promise(r => { tapResolve = r; }), sleep(maxMs)]).then(() => { tapResolve = null; });
+  }
+  function doSkip() {
+    if (!skipping) { skipping = true; [...waiters].forEach(f => f()); if (tapResolve) tapResolve(); }
+  }
+  function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  const summon = $('summon'), bigcap = $('bigcap'), card3d = $('card3d'), cardwrap = $('cardwrap');
+
+  function setTier(idx) {
+    const t = TIERS[idx];
+    summon.style.setProperty('--tc', t.color);
+    summon.classList.toggle('ur', t.id === 'UR');
+  }
+
+  function rollTier() {
+    let r = Math.random() * 100;
+    for (let i = 0; i < TIERS.length; i++) { if ((r -= TIERS[i].p) < 0) return i; }
+    return 0;
+  }
+
+  function makeSparkles() {
+    const s = $('sparkles');
+    if (s.childElementCount) return;
+    for (let i = 0; i < 40; i++) {
+      const d = document.createElement('i');
+      d.style.left = rand(0, 100) + '%'; d.style.top = rand(0, 100) + '%';
+      d.style.animationDelay = rand(0, 2.4) + 's';
+      s.appendChild(d);
+    }
+  }
+
   // ---------- 뽑기 ----------
-  async function spin() {
-    if (spinning) return;
+  async function pull() {
+    if (busy) return;
     ensureAudio();
-    const n = items.length;
-    if (n === 0) {
-      setStatus('먼저 여행지를 넣어주세요! ✍️');
+    if (!items.length) {
+      toast('먼저 여행지를 넣어주세요! ✍️');
       shake(input); input.focus();
       return;
     }
-    spinning = true;
+    busy = true;
+    skipping = false;
     $('goBtn').disabled = true;
     input.blur();
-    document.querySelector('.wheel-zone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (items.length === 1) toast('후보가 하나뿐이라 결과는 뻔하지만... 😅');
 
-    const t = Math.floor(Math.random() * n);
-    const twist = n >= 2 && Math.random() < 0.28;     // 아슬아슬 반전 연출
-    const spins = Math.floor(rand(5, 8));
-    const duration = rand(4200, 5800);
-
-    let lineI = Math.floor(Math.random() * SPIN_LINES.length);
-    setStatus(n === 1 ? '선택지가 하나뿐인데... 그래도 돌려볼게요 😅' : SPIN_LINES[lineI]);
-    const lineTimer = setInterval(() => {
-      lineI = (lineI + 1) % SPIN_LINES.length;
-      setStatus(SPIN_LINES[lineI]);
-    }, 1100);
-
-    lastIdx = indexAtPointer(rotation, n);
-    const onTick = () => {
-      const idx = indexAtPointer(rotation, n);
-      if (idx !== lastIdx) { lastIdx = idx; tick(); }
+    // 결과 결정: 여행지는 균등 확률, 등급은 연출용
+    const name = pick(items);
+    const finalTier = rollTier();
+    let startTier = finalTier;
+    if (finalTier > 0 && Math.random() < 0.55) startTier = Math.max(0, finalTier - (Math.random() < 0.4 ? 2 : 1));
+    const isNew = !history.some(h => h.n === name);
+    result = {
+      name, tier: finalTier, isNew,
+      art: pick(ARTS), when: pick(WHENS), mission: pick(MISSIONS)
     };
+    pulls++; save(COUNT_KEY, pulls); renderCount();
 
-    if (twist) {
-      // 바로 옆 칸 경계 직전에서 멈춘 척 → 덜컹! 하고 넘어감
-      const pre = targetRotation(rotation, (t + 1) % n, 0.04, spins, n);
-      await animate(rotation, pre, duration, easeOut, onTick);
-      clearInterval(lineTimer);
-      setStatus(`${items[(t + 1) % n]}...? 🤔`);
-      hmm();
-      await wait(900);
-      setStatus('어? 어어?! 😲');
-      const seg = TAU / n;
-      await animate(rotation, rotation + seg * 0.2, 750, easeInOut, onTick);
-    } else {
-      const fin = targetRotation(rotation, t, rand(0.18, 0.82), spins, n);
-      await animate(rotation, fin, duration, easeOut, onTick);
-      clearInterval(lineTimer);
+    // 1) 머신 손잡이 돌리기
+    const machine = $('machine');
+    machine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    restart(machine, 'pulling');
+    SFX.crank(); vib([10, 40, 10, 40, 10]);
+    await sleep(1400);
+    machine.classList.remove('pulling');
+
+    // 2) 소환 화면
+    resetSummon();
+    setTier(startTier);
+    makeSparkles();
+    summon.classList.add('show');
+    $('summonCount').textContent = `${pulls}번째 소환`;
+    SFX.whoosh();
+    restart(bigcap, 'dropin');
+    await sleep(500);
+    SFX.thud(); vib(30);
+    await sleep(450);
+    bigcap.classList.remove('dropin');
+    bigcap.classList.add('idle');
+    $('tapHint').classList.add('show');
+
+    // 3) 터치해서 열기 (가만히 있으면 5초 후 자동)
+    await waitTap(5000);
+    $('tapHint').classList.remove('show');
+    bigcap.classList.remove('idle');
+    bigcap.classList.add('rattle');
+    const rattleTimer = setInterval(() => { if (!skipping) { SFX.rattle(); vib(8); } }, 90);
+    await sleep(900);
+
+    // 4) 승급 연출
+    for (let t = startTier + 1; t <= finalTier; t++) {
+      if (skipping) break;
+      restart($('flash'), 'small');
+      setTier(t);
+      const ru = $('rankup');
+      ru.textContent = t === 3 ? '✨ 전설 승급!! ✨' : `${TIERS[t].id} 승급!!`;
+      restart(ru, 'pop');
+      SFX.rankup(); vib([30, 30, 60]);
+      await sleep(1000);
+    }
+    clearInterval(rattleTimer);
+    setTier(finalTier);
+
+    // 5) 캡슐 오픈
+    bigcap.classList.remove('rattle');
+    bigcap.classList.add('open');
+    restart($('flash'), 'go');
+    summon.classList.add('opened');
+    SFX.boom(); vib([80, 40, 120]);
+    await sleep(350);
+    bigcap.style.display = 'none';
+    fillCard();
+    cardwrap.classList.add('show');
+    await sleep(900);
+
+    // 6) 카드 뒤집기
+    card3d.classList.add('flip');
+    SFX.flip();
+    await sleep(700);
+
+    // 7) 별 하나씩
+    const stars = [...$('cStars').children];
+    for (let i = 0; i < stars.length; i++) {
+      stars[i].classList.add('on');
+      if (!skipping) SFX.star(i);
+      await sleep(140);
     }
 
-    rotation = rotation % TAU;
-    winner = items[indexAtPointer(rotation, n)];
-    setStatus(twist ? `반전! 🎉 ${winner}(으)로 결정!` : `🎉 ${winner}(으)로 결정!`);
-    await wait(450);
-    showResult(winner);
-    spinning = false;
+    // 8) 축하!
+    skipping = false;
+    SFX.fanfare(finalTier);
+    if (finalTier >= 1) confetti(finalTier >= 2 ? 200 : 90, finalTier === 3);
+    vib(finalTier >= 2 ? [60, 50, 60, 50, 200] : 60);
+    $('actions').classList.add('show');
+    $('skipBtn').textContent = '✕ 닫기';
+
+    history = [{ n: name, t: TIERS[finalTier].id }, ...history].slice(0, 8);
+    save(HIST_KEY, history);
+    renderHistory();
+    busy = false;
     $('goBtn').disabled = false;
   }
 
-  $('goBtn').addEventListener('click', spin);
-  canvas.addEventListener('click', spin);
-
-  // ---------- 결과 ----------
-  function showResult(name) {
-    $('flight').textContent = 'GO' + Math.floor(rand(100, 999));
-    $('gate').textContent = pick(['A', 'B', 'C', 'D']) + Math.floor(rand(1, 40));
-    $('seat').textContent = Math.floor(rand(1, 45)) + pick(['A', 'C', 'D', 'F', 'K']);
-    $('when').textContent = pick(WHENS);
-    $('mission').textContent = pick(MISSIONS);
-
-    history = [name, ...history].slice(0, 5);
-    save(HIST_KEY, history);
-    renderHistory();
-
-    const overlay = $('overlay'), result = $('result'), stamp = $('stamp'), plane = $('flyPlane');
-    result.classList.remove('in'); stamp.classList.remove('hit');
-    overlay.classList.add('show');
-    plane.classList.remove('go'); void plane.offsetWidth; plane.classList.add('go');
-    beep(220, 0.9, 'sawtooth', 0.025); beep(180, 0.9, 'sawtooth', 0.02, 0.1);
-
-    setTimeout(() => {
-      result.classList.add('in');
-      scrambleText($('dest'), name, 900).then(() => {
-        stamp.classList.add('hit');
-        fanfare();
-        confetti();
-      });
-    }, 650);
+  function resetSummon() {
+    summon.classList.remove('opened', 'ur');
+    bigcap.className = 'bigcap';
+    bigcap.style.display = '';
+    cardwrap.classList.remove('show');
+    card3d.classList.remove('flip');
+    $('actions').classList.remove('show');
+    $('tapHint').classList.remove('show');
+    $('rankup').classList.remove('pop');
+    $('skipBtn').textContent = 'SKIP ▸▸';
   }
 
-  // 슬롯머신처럼 다른 후보 이름들이 휙휙 바뀌다가 멈춤
-  function scrambleText(el, finalText, duration) {
-    return new Promise(resolve => {
-      const pool = items.length > 1 ? items : [finalText, '???', '어디게?'];
-      const t0 = performance.now();
-      let last = 0;
-      function frame(now) {
-        const p = (now - t0) / duration;
-        const interval = 50 + p * 160;
-        if (p >= 1) { el.textContent = finalText; resolve(); return; }
-        if (now - last > interval) {
-          last = now;
-          el.textContent = pick(pool);
-          beep(rand(600, 900), 0.03, 'square', 0.03);
-        }
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    });
+  function fillCard() {
+    const t = TIERS[result.tier];
+    $('cTier').textContent = t.id;
+    const nb = $('cNew');
+    nb.textContent = result.isNew ? 'NEW!' : '중복 💦';
+    nb.classList.toggle('dup', !result.isNew);
+    $('cStars').innerHTML = '<span>★</span>'.repeat(t.stars);
+    $('cArt').textContent = result.art;
+    const nm = $('cName');
+    nm.textContent = result.name;
+    const len = [...result.name].length;
+    nm.style.fontSize = len <= 6 ? '32px' : len <= 10 ? '25px' : len <= 16 ? '20px' : '17px';
+    $('cFlavor').textContent = t.msg;
+    $('cWhen').textContent = result.when;
+    $('cMission').textContent = result.mission;
   }
 
-  function closeResult() { $('overlay').classList.remove('show'); }
+  function closeSummon() {
+    summon.classList.remove('show');
+    resetSummon();
+  }
 
-  $('againBtn').addEventListener('click', () => { closeResult(); setTimeout(spin, 200); });
-  $('excludeBtn').addEventListener('click', () => {
-    closeResult();
-    const i = items.indexOf(winner);
-    if (i >= 0) { items.splice(i, 1); save(LIST_KEY, items); render(); }
-    if (!items.length) { setStatus('후보가 다 떨어졌어요! 다시 넣어주세요 😵'); return; }
-    toast(`${winner} 탈락! 👋`);
-    setTimeout(spin, 500);
+  $('goBtn').addEventListener('click', pull);
+  $('machine').addEventListener('click', pull);
+  $('stage').addEventListener('click', e => {
+    if (tapResolve && !e.target.closest('.actions')) tapResolve();
   });
-  $('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeResult(); });
-
+  $('skipBtn').addEventListener('click', () => {
+    if (busy) doSkip(); else closeSummon();
+  });
+  $('againBtn').addEventListener('click', () => { closeSummon(); setTimeout(pull, 150); });
+  $('excludeBtn').addEventListener('click', () => {
+    const name = result && result.name;
+    closeSummon();
+    const i = items.indexOf(name);
+    if (i >= 0) { items.splice(i, 1); save(LIST_KEY, items); render(); }
+    if (!items.length) { toast('후보가 다 떨어졌어요! 다시 넣어주세요 😵'); return; }
+    toast(`${name} 탈락! 👋`);
+    setTimeout(pull, 600);
+  });
   $('shareBtn').addEventListener('click', async () => {
-    const text = `✈️ 룰렛이 정해준 우리의 다음 여행지는... [${winner}]!\n🎯 미션: ${$('mission').textContent}\n출발: ${$('when').textContent}`;
+    const t = TIERS[result.tier];
+    const text = `✈️ 여행지 가챠 결과!\n[${t.id} ${'★'.repeat(t.stars)}] ${result.name} ${result.art}\n🛫 출발: ${result.when}\n🎯 미션: ${result.mission}`;
     const url = location.href;
     try {
-      if (navigator.share) { await navigator.share({ title: '랜덤 여행지 뽑기', text, url }); return; }
+      if (navigator.share) { await navigator.share({ title: '여행지 가챠', text, url }); return; }
       await navigator.clipboard.writeText(text + '\n' + url);
       toast('복사했어요! 친구한테 붙여넣기 📋');
     } catch (e) {
@@ -683,40 +821,59 @@
     }
   });
 
+  // ---------- 확률 공개 ----------
+  $('oddsBtn').addEventListener('click', () => {
+    $('oddsTable').innerHTML = TIERS.map(t =>
+      `<tr><td><span style="color:${t.color}">${t.id}</span> ${'★'.repeat(t.stars)}</td><td>${t.p}%</td></tr>`
+    ).join('');
+    const n = items.length;
+    $('oddsNote').textContent = n
+      ? `※ 등급은 분위기용 연출이에요. 여행지는 ${n}곳 모두 똑같이 ${(100 / n).toFixed(n > 3 ? 1 : 0)}% 확률로 나와요. 과금은... 없습니다 💎`
+      : '※ 등급은 분위기용 연출이에요. 여행지는 넣은 곳 모두 똑같은 확률로 나와요.';
+    $('sheetBg').classList.add('show');
+  });
+  $('sheetClose').addEventListener('click', () => $('sheetBg').classList.remove('show'));
+  $('sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') $('sheetBg').classList.remove('show'); });
+
+  // ---------- 기타 ----------
+  function renderCount() { $('pullCount').textContent = `누적 ${pulls}회 뽑음`; }
   function renderHistory() {
     const h = $('history');
     h.innerHTML = '';
-    if (!history.length) return;
-    h.append('최근 뽑힌 곳 ');
-    history.forEach(name => {
+    const list = history.filter(x => x && x.n).slice(0, 5);
+    if (!list.length) return;
+    h.append('최근 획득 ');
+    list.forEach(x => {
       const s = document.createElement('span');
-      s.textContent = name;
+      const b = document.createElement('b');
+      const tier = TIERS.find(t => t.id === x.t) || TIERS[0];
+      b.textContent = x.t; b.style.color = tier.id === 'R' ? '#cfe2ff' : tier.id === 'SR' ? '#e6d2ff' : '#fff27a';
+      s.append(b, x.n);
       h.appendChild(s);
     });
   }
-
-  // ---------- 토스트 ----------
   function toast(msg) {
     const t = $('toast');
     t.textContent = msg; t.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+    toast._t = setTimeout(() => t.classList.remove('show'), 1900);
   }
 
   // ---------- 꽃가루 ----------
   const cf = $('confetti'), cctx = cf.getContext('2d');
   let parts = [], cfRunning = false;
-  function confetti() {
+  function confetti(count, rainbow) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = cf.width = innerWidth * dpr, H = cf.height = innerHeight * dpr;
-    const colors = ['#FF6B8B', '#FFB443', '#FFE066', '#6BCB77', '#4D96FF', '#9B5DE5', '#fff'];
-    for (let i = 0; i < 160; i++) {
+    const colors = rainbow ? ['#ff5f6d', '#ffc371', '#6bcb77', '#4d96ff', '#9b5de5', '#fff']
+                           : ['#FF6B8B', '#FFB443', '#FFE066', '#6BCB77', '#4D96FF', '#9B5DE5', '#fff'];
+    for (let i = 0; i < count; i++) {
       const fromLeft = i % 2 === 0;
       parts.push({
-        x: fromLeft ? 0 : W, y: H * 0.65,
+        x: fromLeft ? 0 : W, y: H * 0.7, dpr,
         vx: (fromLeft ? 1 : -1) * rand(4, 15) * dpr, vy: -rand(10, 24) * dpr,
         w: rand(6, 11) * dpr, h: rand(8, 16) * dpr,
-        r: rand(0, TAU), vr: rand(-0.3, 0.3),
-        c: pick(colors), life: 0
+        r: rand(0, Math.PI * 2), vr: rand(-0.3, 0.3), c: pick(colors), life: 0
       });
     }
     if (!cfRunning) { cfRunning = true; requestAnimationFrame(cfFrame); }
@@ -724,12 +881,11 @@
   function cfFrame() {
     cctx.clearRect(0, 0, cf.width, cf.height);
     parts.forEach(p => {
-      p.vy += 0.45 * dpr; p.vx *= 0.985; p.vy *= 0.985;
+      p.vy += 0.45 * p.dpr; p.vx *= 0.985; p.vy *= 0.985;
       p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
-      cctx.save();
-      cctx.translate(p.x, p.y); cctx.rotate(p.r);
-      cctx.fillStyle = p.c;
-      cctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.life / 6)), p.w, p.h * Math.abs(Math.cos(p.life / 6)) + 1);
+      const k = Math.abs(Math.cos(p.life / 6));
+      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.r);
+      cctx.fillStyle = p.c; cctx.fillRect(-p.w / 2, -p.h / 2 * k, p.w, p.h * k + 1);
       cctx.restore();
     });
     parts = parts.filter(p => p.y < cf.height + 40 && p.life < 400);
@@ -737,13 +893,8 @@
     else { cfRunning = false; cctx.clearRect(0, 0, cf.width, cf.height); }
   }
 
-  // ---------- 대기 중 전구 깜빡임 ----------
-  setInterval(() => { if (!spinning) drawWheel(); }, 600);
-
-  window.addEventListener('resize', resize);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawWheel());
-  resize();
   render();
+  renderCount();
   renderHistory();
 })();
 </script>
